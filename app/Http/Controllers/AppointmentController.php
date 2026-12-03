@@ -105,7 +105,8 @@ class AppointmentController extends Controller
                 'general_status',
                 'completed',
                 'created_at'
-            )->paginate($perPage);
+            )->orderBy('created_at', 'desc')
+			->paginate($perPage);
 
             // Transform the appointments collection to include doctor and patient details
             $appointments->getCollection()->transform(function ($appointment) {

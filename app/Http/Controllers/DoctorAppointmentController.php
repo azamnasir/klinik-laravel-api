@@ -72,7 +72,8 @@ class DoctorAppointmentController extends Controller
                 'created_at'
             )
                 ->where('doctor_id', auth()->user()->doctor->id) // Filter by authenticated doctor's ID
-                ->paginate($perPage); // Paginate results
+                ->orderBy('created_at', 'desc')
+				->paginate($perPage); // Paginate results
 
             // Transform appointment collection to include additional doctor and patient details
             $appointments->getCollection()->transform(function ($appointment) {
